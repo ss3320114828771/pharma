@@ -1,65 +1,45 @@
-import Image from "next/image";
-
+// src/app/page.tsx
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="pt-24 min-h-screen bg-slate-50">
+      {/* Hero Section */}
+      <section className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 className="text-5xl font-extrabold mb-6">Modern Healthcare by Sajid</h2>
+          <p className="text-gray-600 text-lg leading-relaxed">
+            Welcome to a new era of digital pharmacy. We combine pharmaceutical expertise with 
+            cutting-edge technology to provide seamless healthcare solutions.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="relative group">
+          <div className="absolute -inset-1 animate-rgb-border rounded-2xl blur opacity-75"></div>
+          <img src="/pharm.jpeg" alt="Sajid" className="relative rounded-2xl w-full object-cover h-96 shadow-2xl" />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Pharmacy Scope - Advanced RGB Background */}
+      <section className="mt-20 py-20 animate-rgb-border text-white px-6">
+        <div className="max-w-4xl mx-auto bg-black/40 p-10 rounded-3xl backdrop-blur-lg">
+          <h3 className="text-3xl font-bold mb-4">The Scope of Pharmacy Education</h3>
+          <p className="leading-relaxed">
+            Pharmacy education has evolved from simple compounding to Clinical Pharmacotherapy, 
+            Pharmacogenomics, and Regulatory Sciences. Today’s pharmacists are the bridge between 
+            diagnosis and recovery, ensuring drug safety and efficacy in a multi-disciplinary 
+            healthcare environment.
+          </p>
+        </div>
+      </section>
+
+      {/* Pharmacy Articles Grid */}
+      <section className="max-w-7xl mx-auto py-20 px-6 grid md:grid-cols-3 gap-8">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition">
+            <img src={`/pharmacy-${i}.jpeg`} className="rounded-xl mb-4 h-48 w-full object-cover" alt="Medicine" />
+            <h4 className="font-bold text-xl mb-2">Clinical Pharmacy Trends</h4>
+            <p className="text-sm text-gray-500 italic">Exploring the impact of AI in medication therapy management...</p>
+          </div>
+        ))}
+      </section>
+    </main>
   );
 }
